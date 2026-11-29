@@ -72,7 +72,7 @@ pre code{background:none;border:0;padding:0}
 
 /* timeline */
 .timeline{list-style:none;margin:28px 0 0;padding:0;position:relative;display:grid;gap:4px}
-.timeline::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--brick) 72%,var(--line) 72%)}
+.timeline::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--brick) 38%,var(--line) 38%)}
 .timeline li{position:relative;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:6px 24px;padding:14px 0 14px 44px;border-bottom:1px solid var(--line)}
 .timeline li:last-child{border-bottom:0}
 .timeline li::before{content:"";position:absolute;left:4px;top:19px;width:16px;height:16px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 5px var(--bg)}
