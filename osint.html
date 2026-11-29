@@ -113,8 +113,10 @@ kali@kali:~$ dnsenum zonetransfer.me</code></pre>
       <ul>
         <li><b>Shodan and Censys</b> continuously scan the internet and index what they find: open ports, service banners, software versions. An attacker can search for a vulnerable version without ever scanning anything themselves.</li>
         <li><b>Job advertisements</b> often list the exact firewalls, switches and platforms a company runs, because they're recruiting people to manage them. That's a technology inventory, published for free.</li>
+        <li><b>Netcraft</b> builds a report on any website: its hosting provider, web server software, network and history. I was surprised how much infrastructure detail is public without touching the site at all.</li>
         <li><b>Hunter</b> reveals the email address format an organisation uses, which is everything a phisher needs to guess valid addresses.</li>
-        <li><b>Google dorking, WHOIS, SpiderFoot, Recon-ng, DNSMap and Knockpy</b> rounded out the toolkit for finding subdomains, ownership records and indexed files.</li>
+        <li><b>SpiderFoot</b> automates all of this, running hundreds of OSINT modules against one target. Watching the results build up while the scan ran showed how quickly an attacker can assemble a profile.</li>
+        <li><b>Google dorking, WHOIS, Recon-ng, DNSMap and Knockpy</b> rounded out the toolkit for finding subdomains, ownership records and indexed files.</li>
       </ul>
       <div class="defend">
         <h3>Defender's view</h3>
@@ -129,7 +131,8 @@ kali@kali:~$ dnsenum zonetransfer.me</code></pre>
         <li>Tool output has to be verified before anyone acts on it.</li>
         <li>Every offensive OSINT technique is also a defensive check an organisation should run on itself.</li>
       </ul>
-      <!-- TODO (Fiona): add one or two lines in your own words: what surprised you most, or what was hardest to get working. -->
+      <h3 style="margin-top:22px">What I want to explore next</h3>
+      <p>The part that grabbed me most was Shodan's view of <b>operational technology</b>: industrial control systems and devices speaking protocols like Modbus that are exposed directly to the internet. At university I studied cyber-physical systems and ICS in theory, and seeing how discoverable these systems are made it real. They control physical processes, so exposure can matter far beyond data. I'm planning to dig into this further, along with how honeypots are used to study attacks against them.</p>
     </section>
   </div>
 </div></main>
