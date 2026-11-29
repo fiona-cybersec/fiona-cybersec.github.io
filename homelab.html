@@ -41,6 +41,7 @@
     <a href="#networks">Networks and machines</a>
     <a href="#ad">Active Directory</a>
     <a href="#defender">Defender's view</a>
+    <a href="#troubleshooting">What broke</a>
     <a href="#next">What's next</a>
   </nav>
   <div>
@@ -98,7 +99,20 @@
       </div>
     </section>
 
-    <!-- TODO (Fiona): add a section here called "What broke, and how I fixed it". 2–4 real problems from setup (VMs not seeing each other, Vagrant errors, domain join failing, RAM limits) and how you solved each. This is the part employers read most closely. -->
+    <section id="troubleshooting">
+      <h2>What broke, and what it taught me</h2>
+      <p>Most of my time went into getting things working. The book's screenshots didn't always match the current software, so following the steps exactly still produced errors I had to work through myself.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Problem</th><th>What I learned</th></tr></thead>
+        <tbody>
+          <tr><td><b>Windows VMs booting to a black screen.</b> Bob-PC wouldn't get past a black screen, and ISO and VM settings issues meant rebuilding machines from scratch.</td><td>Most installation failures come down to VM configuration. Checking the settings before installing saves hours of reinstalling.</td></tr>
+          <tr><td><b>Alice-PC failing its domain trust relationship.</b> Bob-PC appeared in Active Directory but Alice-PC didn't, and domain logins failed with access denied errors.</td><td>A computer joined to a domain has its own machine account and password. If they fall out of sync with the domain controller, for example after a VM is rebuilt, the domain stops trusting that computer.</td></tr>
+          <tr><td><b>Clients on the wrong network.</b> The Windows 10 clients couldn't find the domain until their adapters were on the RedTeamLab network.</td><td>Domain joins depend on DNS: clients must reach the domain controller and use it as their DNS server.</td></tr>
+          <tr><td><b>Metasploitable 3 build errors.</b> The Vagrant build failed with box and configuration errors before it completed.</td><td>Building from source means troubleshooting tool versions and dependencies, which is everyday work in IT and security.</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px">The biggest lesson was to understand <b>why</b> each setting matters, not just copy the steps. That's what made these problems fixable.</p>
+    </section>
 
     <section id="next">
       <h2>What's next</h2>
