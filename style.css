@@ -124,3 +124,9 @@ footer{font-size:14px;color:var(--muted);padding:24px max(5vw,16px);background:v
 @media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}}
 @media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover{transform:none}}
 td code{white-space:nowrap}
+
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cred{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:15px;color:var(--muted)}
+.cred b{color:var(--ink);font-weight:600}
+.cred:first-child{border-color:var(--brick);background:var(--brick-soft)}
+.cred:first-child::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brick)}
