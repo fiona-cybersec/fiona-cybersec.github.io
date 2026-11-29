@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pentest Lab Write-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="me" href="../index.html">Fiona</a>
+  <a href="../index.html#writeups">All write-ups</a>
+  <a href="osint.html">OSINT write-up</a>
+  <a href="../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap top">
+  <div>
+    <span class="tag">Chapters 2–3, The Ultimate Kali Linux Book</span>
+    <h1 style="margin-top:12px">Building a segmented penetration testing lab</h1>
+    <p class="lede">I built a virtual lab on my own PC so I can practise attacks without touching anyone else's systems. It has three isolated networks, including a Windows Active Directory domain, which together are a small model of a real organisation's internal network.</p>
+  </div>
+  <div class="facts">
+    <div><b>9</b><span>virtual machines</span></div>
+    <div><b>3</b><span>isolated networks</span></div>
+    <div><b>1</b><span>AD domain</span></div>
+  </div>
+</div>
+<div class="wrap"><div class="mapbox"><div class="fig" data-labmap></div>
+<p class="caption">Network map of the finished lab, redrawn from my VirtualBox setup.</p></div></div>
+</header>
+
+<main class="band doc"><div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <a href="#design">The design</a>
+    <a href="#networks">Networks and machines</a>
+    <a href="#ad">Active Directory</a>
+    <a href="#defender">Defender's view</a>
+    <a href="#next">What's next</a>
+  </nav>
+  <div>
+    <section id="design">
+      <h2>Isolation is the first security control</h2>
+      <p>Penetration testing tools are intrusive. They can crash services and flood networks. Before I could practise anything, the lab had to guarantee that attack traffic stayed inside my PC. I built every network as a VirtualBox internal network, so the targets can't reach my home network or the internet, and the internet can't reach them.</p>
+      <p>Kali Linux, my attack machine, is the only VM with a foot in several networks. It has three virtual network adapters: one bridged to the internet for updates and tools, one on PentestNet and one on RedTeamLab.</p>
+      <figure><div class="shot"><img src="../img/virtualbox-vms.png" alt="VirtualBox Manager listing nine lab VMs: two Kali machines, Metasploitable 2, Metasploitable 3 Windows and Linux, Windows Server 2019, Bob-PC, Alice-PC and a RADIUS server"></div><figcaption>All nine VMs in VirtualBox. Bob-PC and Alice-PC are the domain's Windows 10 clients. The second Kali VM runs my separate Android lab.</figcaption></figure>
+    </section>
+
+    <section id="networks">
+      <h2>Three networks, three kinds of practice</h2>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Network</th><th>Range</th><th>Machines</th><th>What it's for</th></tr></thead>
+        <tbody>
+          <tr><td><b>PentestNet</b></td><td><code>172.30.1.0/24</code></td><td>Metasploitable 2 (Linux), Metasploitable 3 (Windows)</td><td>Classic vulnerable hosts for scanning, enumeration and exploitation</td></tr>
+          <tr><td><b>HiddenNet</b></td><td><code>10.11.12.0/24</code></td><td>Metasploitable 3 (Linux)</td><td>Kali can't reach it directly. Getting there means compromising a PentestNet host and pivoting through it.</td></tr>
+          <tr><td><b>RedTeamLab</b></td><td><code>192.168.42.0/24</code></td><td>Windows Server 2019 domain controller, two Windows 10 Enterprise clients</td><td>Attacking an enterprise Windows domain</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:14px">Kali also runs <b>OWASP Juice Shop</b> in a Docker container, a deliberately insecure web shop for practising the OWASP Top 10 web vulnerabilities. Metasploitable 3 is built from source with Vagrant rather than downloaded as a ready-made VM.</p>
+    </section>
+
+    <section id="ad">
+      <h2>An Active Directory domain to attack</h2>
+      <p>Most organisations run on Active Directory, and compromising it is often the end goal of a real intrusion. I set up Windows Server 2019 as the domain controller for <code>redteamlab.local</code> and joined two Windows 10 Enterprise clients (Bob-PC and Alice-PC) to the domain. Then I created the accounts later chapters will attack: two ordinary domain users (gambit and rogue), an extra domain administrator (wolverine), and a service account with domain admin rights (sqladmin).</p>
+      <figure><div class="shot"><img src="../img/ad-users.png" alt="Active Directory Users and Computers showing the redteamlab.local domain with the users gambit, rogue, sqladmin and wolverine alongside the built-in security groups"></div><figcaption>The redteamlab.local domain in Active Directory Users and Computers, with the lab's user, admin and service accounts.</figcaption></figure>
+      <div class="finding">
+        <h3>Built to be vulnerable, on purpose</h3>
+        <p>The sqladmin service account mirrors a common real-world mistake: a service account given far more privilege than it needs. Service accounts like this are a classic target for Kerberoasting. Crack one weak password and an attacker owns the domain. The lab also has antimalware and the domain firewall disabled, so I can learn the attacks before I learn to beat the defences.</p>
+      </div>
+    </section>
+
+    <section id="defender">
+      <h2>The defender's view</h2>
+      <div class="defend">
+        <h3>Segmentation slows attackers down</h3>
+        <p>HiddenNet exists to show why flat networks are dangerous. If every machine could talk to every other machine, one compromised laptop would expose everything. In a segmented network, an attacker has to pivot, and each hop is another chance for monitoring to catch them.</p>
+      </div>
+      <div class="defend">
+        <h3>The domain controller is the crown jewel, and it keeps logs</h3>
+        <p>Domain controller security logs are where analysts look for attacks on Active Directory. These are the Windows event IDs I'll be watching when I attack my own domain in later chapters:</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Event ID</th><th>Meaning</th><th>Why an analyst cares</th></tr></thead>
+          <tbody>
+            <tr><td><code>4625</code></td><td>Failed logon</td><td>Many in a row can mean password guessing or spraying</td></tr>
+            <tr><td><code>4624</code></td><td>Successful logon</td><td>A success straight after a run of failures is a red flag</td></tr>
+            <tr><td><code>4768</code></td><td>Kerberos ticket (TGT) requested</td><td>Unusual accounts or sources requesting tickets</td></tr>
+            <tr><td><code>4769</code></td><td>Kerberos service ticket requested</td><td>A burst of these, especially with old RC4 encryption, can signal Kerberoasting</td></tr>
+            <tr><td><code>4720</code></td><td>User account created</td><td>Attackers create accounts to keep access</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- TODO (Fiona): add a section here called "What broke, and how I fixed it". 2–4 real problems from setup (VMs not seeing each other, Vagrant errors, domain join failing, RAM limits) and how you solved each. This is the part employers read most closely. -->
+
+    <section id="next">
+      <h2>What's next</h2>
+      <ul>
+        <li><b>Wireless lab (half built):</b> the FreeRADIUS server on Ubuntu is set up for WPA2-Enterprise authentication. Testing waits on a spare router dedicated to the lab, so my home network stays untouched.</li>
+        <li><b>A SIEM in the lab (planned):</b> sending logs from the domain to a free SIEM such as Wazuh, so every attack I run is also an alert I can investigate as an analyst.</li>
+      </ul>
+    </section>
+  </div>
+</div></main>
+
+<footer><div class="wrap">All testing happens in my own isolated lab. <a href="../index.html">Back to portfolio</a></div></footer>
+<script src="../lab-map.js"></script>
+</body>
+</html>
