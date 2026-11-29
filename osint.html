@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav class="nav"><div class="wrap">
-  <a class="me" href="../index.html">Fiona</a>
-  <a href="../index.html#writeups">All write-ups</a>
+  <a class="me" href="index.html">Fiona</a>
+  <a href="index.html#writeups">All write-ups</a>
   <a href="homelab.html">Lab write-up</a>
-  <a href="../index.html#contact">Contact</a>
+  <a href="index.html#contact">Contact</a>
 </div></nav>
 
 <header class="band hero"><div class="wrap top">
@@ -65,7 +65,7 @@
     <section id="dns">
       <h2>Mapping a company's DNS with Maltego</h2>
       <p>Starting from just the domain name <code>microsoft.com</code>, Maltego mapped the mail server and the four authoritative nameservers, then resolved each to its IPv4 and IPv6 addresses.</p>
-      <figure><div class="shot"><img src="../img/maltego-microsoft-dns.png" alt="Maltego graph: microsoft.com links to its mail exchange record and four nameservers on Azure DNS, each resolving to IPv4 and IPv6 addresses"></div>
+      <figure><div class="shot"><img src="maltego-microsoft-dns.png" alt="Maltego graph: microsoft.com links to its mail exchange record and four nameservers on Azure DNS, each resolving to IPv4 and IPv6 addresses"></div>
       <figcaption>Maltego graph of microsoft.com's public DNS: the mail exchange (MX) record and four nameservers, each with its addresses.</figcaption></figure>
       <div class="finding">
         <h3>What this tells an attacker</h3>
@@ -96,7 +96,7 @@ kali@kali:~$ dnsenum zonetransfer.me</code></pre>
     <section id="people">
       <h2>Tracking a username across 400+ sites with Sherlock</h2>
       <p>Sherlock checks whether a username exists across hundreds of websites. I ran it against a made-up username, <code>testuser123</code>.</p>
-      <figure><div class="shot"><img src="../img/sherlock-testuser123.png" alt="Sherlock terminal output listing sites where the username testuser123 was found"></div>
+      <figure><div class="shot"><img src="sherlock-testuser123.png" alt="Sherlock terminal output listing sites where the username testuser123 was found"></div>
       <figcaption>Sherlock reporting hits for "testuser123" across many sites, from 7Cups to Behance.</figcaption></figure>
       <div class="finding">
         <h3>The interesting part: hits aren't proof</h3>
@@ -137,6 +137,6 @@ kali@kali:~$ dnsenum zonetransfer.me</code></pre>
   </div>
 </div></main>
 
-<footer><div class="wrap">Research limited to public data and practice targets. <a href="../index.html">Back to portfolio</a></div></footer>
+<footer><div class="wrap">Research limited to public data and practice targets. <a href="index.html">Back to portfolio</a></div></footer>
 </body>
 </html>

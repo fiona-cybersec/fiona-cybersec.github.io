@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav class="nav"><div class="wrap">
-  <a class="me" href="../index.html">Fiona</a>
-  <a href="../index.html#writeups">All write-ups</a>
+  <a class="me" href="index.html">Fiona</a>
+  <a href="index.html#writeups">All write-ups</a>
   <a href="osint.html">OSINT write-up</a>
-  <a href="../index.html#contact">Contact</a>
+  <a href="index.html#contact">Contact</a>
 </div></nav>
 
 <header class="band hero"><div class="wrap top">
@@ -49,7 +49,7 @@
       <h2>Isolation is the first security control</h2>
       <p>Penetration testing tools are intrusive. They can crash services and flood networks. Before I could practise anything, the lab had to guarantee that attack traffic stayed inside my PC. I built every network as a VirtualBox internal network, so the targets can't reach my home network or the internet, and the internet can't reach them.</p>
       <p>Kali Linux, my attack machine, is the only VM with a foot in several networks. It has three virtual network adapters: one bridged to the internet for updates and tools, one on PentestNet and one on RedTeamLab.</p>
-      <figure><div class="shot"><img src="../img/virtualbox-vms.png" alt="VirtualBox Manager listing nine lab VMs: two Kali machines, Metasploitable 2, Metasploitable 3 Windows and Linux, Windows Server 2019, Bob-PC, Alice-PC and a RADIUS server"></div><figcaption>All nine VMs in VirtualBox. Bob-PC and Alice-PC are the domain's Windows 10 clients. The second Kali VM runs my separate Android lab.</figcaption></figure>
+      <figure><div class="shot"><img src="virtualbox-vms.png" alt="VirtualBox Manager listing nine lab VMs: two Kali machines, Metasploitable 2, Metasploitable 3 Windows and Linux, Windows Server 2019, Bob-PC, Alice-PC and a RADIUS server"></div><figcaption>All nine VMs in VirtualBox. Bob-PC and Alice-PC are the domain's Windows 10 clients. The second Kali VM runs my separate Android lab.</figcaption></figure>
     </section>
 
     <section id="networks">
@@ -70,8 +70,8 @@
     <section id="ad">
       <h2>An Active Directory domain to attack</h2>
       <p>Most organisations run on Active Directory, and compromising it is often the end goal of a real intrusion. I set up Windows Server 2019 as the domain controller for <code>redteamlab.local</code> and joined two Windows 10 Enterprise clients (Bob-PC and Alice-PC) to the domain. Then I created the accounts later chapters will attack: two ordinary domain users (gambit and rogue), an extra domain administrator (wolverine), and a service account with domain admin rights (sqladmin).</p>
-      <figure><div class="shot"><img src="../img/ad-users.png" alt="Active Directory Users and Computers showing the redteamlab.local domain with the users gambit, rogue, sqladmin and wolverine alongside the built-in security groups"></div><figcaption>The redteamlab.local domain in Active Directory Users and Computers, with the lab's user, admin and service accounts.</figcaption></figure>
-      <figure><div class="shot"><img src="../img/ad-computers.png" alt="Active Directory Users and Computers Computers folder listing ALICE-PC and BOB-PC joined to redteamlab.local" style="min-width:0"></div><figcaption>Both Windows 10 clients, ALICE-PC and BOB-PC, joined to the domain. Getting here took several rebuilds (see "What broke" below).</figcaption></figure>
+      <figure><div class="shot"><img src="ad-users.png" alt="Active Directory Users and Computers showing the redteamlab.local domain with the users gambit, rogue, sqladmin and wolverine alongside the built-in security groups"></div><figcaption>The redteamlab.local domain in Active Directory Users and Computers, with the lab's user, admin and service accounts.</figcaption></figure>
+      <figure><div class="shot"><img src="ad-computers.png" alt="Active Directory Users and Computers Computers folder listing ALICE-PC and BOB-PC joined to redteamlab.local" style="min-width:0"></div><figcaption>Both Windows 10 clients, ALICE-PC and BOB-PC, joined to the domain. Getting here took several rebuilds (see "What broke" below).</figcaption></figure>
       <div class="finding">
         <h3>Built to be vulnerable, on purpose</h3>
         <p>The sqladmin service account mirrors a common real-world mistake: a service account given far more privilege than it needs. Service accounts like this are a classic target for Kerberoasting. Crack one weak password and an attacker owns the domain. The lab also has antimalware and the domain firewall disabled, so I can learn the attacks before I learn to beat the defences.</p>
@@ -125,7 +125,7 @@
   </div>
 </div></main>
 
-<footer><div class="wrap">All testing happens in my own isolated lab. <a href="../index.html">Back to portfolio</a></div></footer>
-<script src="../lab-map.js"></script>
+<footer><div class="wrap">All testing happens in my own isolated lab. <a href="index.html">Back to portfolio</a></div></footer>
+<script src="lab-map.js"></script>
 </body>
 </html>
