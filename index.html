@@ -31,7 +31,7 @@
   <div class="facts" aria-label="Lab at a glance">
     <div><b>9</b><span>virtual machines</span></div>
     <div><b>3</b><span>isolated networks</span></div>
-    <div><b>5</b><span>chapters done</span></div>
+    <div><b>6</b><span>chapters done</span></div>
   </div>
 </div>
 <div class="wrap">
@@ -84,10 +84,24 @@
         <g fill="#ff8fa3"><circle cx="196" cy="74" r="5"/><circle cx="118" cy="78" r="4" fill="#8f7aa8"/><circle cx="222" cy="112" r="4" fill="#8f7aa8"/></g>
       </svg></div>
       <div class="body">
-        <span class="tag plan">Up next</span>
+        <span class="tag">Chapter 6</span>
         <h3>Active reconnaissance in my lab</h3>
-        <p>Scanning and fingerprinting my lab targets, then looking at the same scans from the defender's side.</p>
-        <ul class="tools"><li>Nmap</li><li>EyeWitness</li><li>Wireshark</li></ul>
+        <p>Scanning and fingerprinting my targets, service enumeration, scan evasion and a public cloud bucket, each seen from the defender's side too.</p>
+        <ul class="tools"><li>Nmap</li><li>Wireshark</li><li>SMB/SMTP/SNMP</li><li>S3</li></ul>
+        <a class="go" href="scanning.html">Read the write-up →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="60" y="30" width="180" height="90" rx="8" fill="#241629" stroke="#43304b" stroke-width="2"/>
+        <path d="M150 48 l44 18 v22 c0 24 -18 38 -44 46 c-26 -8 -44 -22 -44 -46 v-22 z" fill="none" stroke="#ff8fa3" stroke-width="3"/>
+        <path d="M132 86 l12 12 l22 -26" fill="none" stroke="#ff8fa3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="body">
+        <span class="tag plan">Up next</span>
+        <h3>Vulnerability assessment</h3>
+        <p>Scanning the lab with Nessus and Greenbone, then writing the findings up as a report with risk ratings and fixes.</p>
+        <ul class="tools"><li>Nessus</li><li>Greenbone</li><li>Nikto</li></ul>
       </div>
     </article>
     <article class="card">
@@ -118,8 +132,8 @@
     <li><b>Ch 3: Advanced lab setup</b><span>Active Directory domain for red team practice, plus a FreeRADIUS server for WPA2-Enterprise. Wireless testing waits on a spare router.</span><em>Done</em></li>
     <li><b>Ch 4: Passive reconnaissance</b><span>Recon in the attack lifecycle, sock puppets (concept and ethics), ProxyChains and Tor</span><em>Done</em></li>
     <li><b>Ch 5: Open-source intelligence</b><span>Google dorking, WHOIS, DNS enumeration and zone transfers, Shodan, Censys, Maltego, Recon-ng, Hunter, Sherlock</span><em>Done</em></li>
-    <li class="now"><b>Ch 6: Active reconnaissance</b><span>Scanning, fingerprinting, scan evasion, service enumeration, cloud storage leaks</span><em class="pulse">Up next</em></li>
-    <li class="later"><b>Ch 7: Vulnerability assessment</b><span>Scanning my lab with Nessus and Greenbone, then writing up the findings as a report</span><em>Planned</em></li>
+    <li><b>Ch 6: Active reconnaissance</b><span>Scanning, fingerprinting, scan evasion, service enumeration and a public cloud bucket, each seen from the defender's side</span><em>Done</em></li>
+    <li class="now"><b>Ch 7: Vulnerability assessment</b><span>Scanning my lab with Nessus and Greenbone, then writing up the findings as a report</span><em class="pulse">Up next</em></li>
     <li class="later"><b>Ch 8–10: Network pentesting</b><span>Compromising Metasploitable, cracking hashes, post-exploitation and pivoting into HiddenNet</span><em>Planned</em></li>
     <li class="later"><b>SIEM in the lab</b><span>Wazuh collecting logs from my Active Directory domain, so my attacks become alerts I can investigate</span><em>Planned</em></li>
     <li class="later"><b>Ch 12–13: Active Directory attacks</b><span>BloodHound, LLMNR poisoning, Kerberos attacks, then detecting each one in the SIEM</span><em>Planned</em></li>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Active Recon Write-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="me" href="index.html">Fiona</a>
+  <a href="index.html#writeups">All write-ups</a>
+  <a href="homelab.html">Lab</a>
+  <a href="osint.html">OSINT</a>
+  <a href="index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap top">
+  <div>
+    <span class="tag">Chapter 6, The Ultimate Kali Linux Book</span>
+    <h1 style="margin-top:12px">Active reconnaissance: scanning my lab from both sides</h1>
+    <p class="lede">Passive recon reads what's already public. Active recon sends packets at the target to find live hosts, open ports and running services. For each technique I ran the attack against my own lab, then watched the same traffic in Wireshark to see what a defender would notice, and noted how to shut it down.</p>
+  </div>
+  <div class="facts">
+    <div><b>2</b><span>targets scanned</span></div>
+    <div><b>33</b><span>open ports found</span></div>
+    <div><b>4</b><span>services enumerated</span></div>
+  </div>
+</div></header>
+
+<main class="band doc"><div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <a href="#discovery">Finding live hosts</a>
+    <a href="#ports">Ports, services, OS</a>
+    <a href="#evasion">Evading detection</a>
+    <a href="#enum">Enumerating services</a>
+    <a href="#cloud">A public cloud bucket</a>
+    <a href="#broke">What broke</a>
+  </nav>
+  <div>
+    <section id="discovery">
+      <h2>Finding what's alive</h2>
+      <p>My Kali machine sits on an isolated lab network (172.30.1.0/24) with two deliberately vulnerable targets. The first job is simply working out which machines are switched on, without yet touching their services. I used <code>netdiscover</code> and an Nmap ping sweep, then captured the scan in Wireshark.</p>
+      <figure><div class="shot"><img src="scan-12-wireshark-arp-sweep.png" alt="Wireshark showing dozens of ARP 'who has' broadcast requests from one machine in a couple of seconds"></div>
+      <figcaption>The ping sweep seen from the network's side: one machine firing an ARP request at every address in seconds.</figcaption></figure>
+      <div class="defend">
+        <h3>Defender's view</h3>
+        <p>A single host asking "who has 172.30.1.x?" for every address in the range, all within a second or two, is not how normal machines behave. This burst pattern is one of the easiest things for a SIEM or an intrusion detection system to alert on.</p>
+      </div>
+    </section>
+
+    <section id="ports">
+      <h2>Open ports, services and operating systems</h2>
+      <p>Once I knew which hosts were up, I scanned every port and asked Nmap to identify the software and operating system behind each one (<code>nmap -A -T4 -p-</code>). The two targets were easy to tell apart: one was a leaky Linux box with 23 open ports, the other a Windows server.</p>
+      <figure><div class="shot"><img src="scan-16b-nmap-advanced-scan-os-and-smb.png" alt="Nmap output identifying Windows Server 2008 R2, computer name vagrant-2008R2, and reporting SMB message signing disabled"></div>
+      <figcaption>Nmap didn't just find open ports: the target told it the exact OS (Windows Server 2008 R2), its computer name, and that SMB message signing was disabled.</figcaption></figure>
+      <div class="finding">
+        <h3>Two findings an attacker would jump on</h3>
+        <ul>
+          <li><b>An end-of-life operating system.</b> Windows Server 2008 R2 stopped receiving security updates in 2020, so any vulnerability found since then is permanent.</li>
+          <li><b>SMB signing disabled.</b> Without it, file-sharing messages can be intercepted and relayed to log in as another user, an attack I'll cover in a later chapter.</li>
+        </ul>
+      </div>
+      <div class="defend">
+        <h3>Defender's view</h3>
+        <p>Every open port is attack surface. Services also announce their exact version to anyone who asks, which tells an attacker which exploits to try. Fixes: retire unsupported systems, require SMB signing, and strip version detail from service banners where possible.</p>
+      </div>
+    </section>
+
+    <section id="evasion">
+      <h2>Scanning without being obvious</h2>
+      <p>Attackers don't want their scans traced back to them, so Nmap can disguise them: decoys that mix your scan with fake sources, a spoofed MAC address, and stealth scans that never complete a connection. I captured each one in Wireshark to see how well the disguise held up.</p>
+      <figure><div class="shot"><img src="scan-23b-fixed-hp-spoof-terminal-and-wireshark-annotated.png" alt="Terminal spoofing an HP MAC address next to Wireshark showing the target replying to that fake HP (ProCurve) address"></div>
+      <figcaption>MAC spoofing: Nmap tells the target it's an HP device, and Wireshark confirms the replies go to the fake ProCurve/HP address instead of my real one.</figcaption></figure>
+      <figure><div class="shot"><img src="scan-27b-stealth-scan-terminal-and-wireshark.png" alt="Wireshark showing a stealth scan: SYN, SYN-ACK, then RST with no final ACK"></div>
+      <figcaption>The stealth scan: SYN → SYN/ACK → RST. By never sending the final ACK, the connection never fully opens, so systems that only log completed connections may miss it.</figcaption></figure>
+      <div class="finding">
+        <h3>What I learned testing it, not just reading it</h3>
+        <p>Spoofing a MAC address only worked once I enabled promiscuous mode, because the target's replies were addressed to the fake MAC and my VM was dropping them. On a real switched network with port security, those replies wouldn't reach the attacker at all, which is exactly why MAC spoofing often fails up close. The disguise is real, but so are its limits.</p>
+      </div>
+      <div class="defend">
+        <h3>Defender's view</h3>
+        <p>These tricks make attribution harder, not impossible. Decoys and odd MAC addresses still appear in full packet capture, and the underlying pattern, many ports probed in a short window, is still detectable. Stealth scans defeat only basic logging, not modern monitoring.</p>
+      </div>
+    </section>
+
+    <section id="enum">
+      <h2>Enumerating services for real information</h2>
+      <p>Finding a port open is one thing; asking the service what it knows is another. I enumerated three services and each one gave up something useful.</p>
+      <figure><div class="shot"><img src="scan-45-snmpcheck-user-accounts.png" alt="snmp-check output listing the full set of user accounts on the Windows target"></div>
+      <figcaption>SNMP with the default "public" community string handed over the machine's entire user account list, no real authentication needed.</figcaption></figure>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Service</th><th>What it leaked</th><th>Defender fix</th></tr></thead>
+        <tbody>
+          <tr><td><b>SMB</b> (file sharing)</td><td>Anonymous access with no password, old SMBv1, an exploitable Samba version, and a readable/writable share I could pull a file from</td><td>Disable SMBv1, turn off anonymous and guest access, require SMB signing</td></tr>
+          <tr><td><b>SMTP</b> (email)</td><td>The <code>VRFY</code> command confirmed which usernames were real; a short script then found root, mysql, user and ftp automatically</td><td>Disable the VRFY command, or make it answer the same for every name</td></tr>
+          <tr><td><b>SNMP</b> (device management)</td><td>The default <code>public</code> string leaked system details and the full list of user accounts</td><td>Change the default community string, restrict who can query it, or use SNMPv3</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px">The through-line: none of these needed a password. They were all <b>default or misconfigured settings</b> handing information to anyone who asked. Reconnaissance like this is what makes the next stage, actually breaking in, so much faster.</p>
+    </section>
+
+    <section id="cloud">
+      <h2>A cloud bucket anyone could read</h2>
+      <p>Finally, cloud storage. Companies keep files in AWS "S3 buckets", which are private by default but easy to misconfigure as public. I tested <b>flaws.cloud</b>, a site built specifically for this practice.</p>
+      <figure><div class="shot"><img src="scan-49-s3scanner-allusers-read.png" alt="s3scanner reporting the flaws.cloud bucket exists with AllUsers READ permission"></div>
+      <figcaption>The scanner's verdict: <code>AllUsers: [READ]</code>. "AllUsers" means everyone on the internet, with no account, can read the bucket.</figcaption></figure>
+      <figure><div class="shot"><img src="scan-50-aws-s3-ls-public-files.png" alt="AWS CLI listing the bucket's files anonymously, including a file named secret"></div>
+      <figcaption>Listing the contents as an anonymous user, including a file literally named "secret".</figcaption></figure>
+      <div class="finding">
+        <h3>Why the "secret" file wasn't secret</h3>
+        <p>The owner had tried to hide that file with a <code>NOINDEX</code> tag that keeps it out of Google. But that does nothing to stop someone reading the bucket directly, which is exactly what I did. Hiding something is not the same as securing it.</p>
+      </div>
+      <div class="defend">
+        <h3>Defender's view</h3>
+        <p>Never grant "AllUsers" access to a bucket. AWS now warns loudly about public buckets, because this single misconfiguration is behind a long list of real-world data leaks.</p>
+      </div>
+    </section>
+
+    <section id="broke">
+      <h2>What broke, and what it taught me</h2>
+      <p>Most of this chapter was troubleshooting, and that's the part I found most useful. The book was written against older software, so following it exactly still produced errors I had to understand and fix.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Problem</th><th>What I did</th></tr></thead>
+        <tbody>
+          <tr><td>MAC spoofing scans returned nothing</td><td>Traced it to a lab network adapter left on "Deny" from an earlier chapter, plus promiscuous mode being off. Fixed both and the scans worked.</td></tr>
+          <tr><td>The book's MAC-spoof command was silently ignored</td><td>Nmap warned the options wouldn't be honoured with that scan type. I confirmed in Wireshark that my real MAC still showed, then corrected the command.</td></tr>
+          <tr><td>SMBMap crashed on Kali's current Python</td><td>Switched to smbclient, which did the same job: listed shares, browsed them and downloaded a file anonymously.</td></tr>
+          <tr><td>The SMTP enumeration script found no users</td><td>Two bugs: Windows line endings broke the interpreter, and it checked for the wrong response code. Fixed both, and it found four valid accounts.</td></tr>
+          <tr><td>A scan reported the target as "down"</td><td>Checked the lab and found the VM had shut itself off, rather than assuming the tool was broken.</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px">Working through these mattered more than any command that ran first time. Knowing <em>why</em> a setting or a response code matters is what let me fix them, and it's the same instinct a SOC analyst uses when a tool's output doesn't look right.</p>
+    </section>
+  </div>
+</div></main>
+
+<footer><div class="wrap">All scanning was done against my own isolated lab or designated practice targets such as flaws.cloud. <a href="index.html">Back to portfolio</a></div></footer>
+</body>
+</html>
