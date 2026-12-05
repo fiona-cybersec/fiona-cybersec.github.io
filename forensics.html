@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Forensics Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="me" href="index.html">Fiona</a>
+  <a href="index.html#writeups">Home Lab</a>
+  <a href="index.html#projects">University Projects</a>
+  <a href="index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap top">
+  <div>
+    <span class="tag">University Project · Digital Forensics</span>
+    <h1 style="margin-top:12px">Multi-source forensic investigation</h1>
+    <p class="lede">A full forensic examination of four different types of digital evidence from a single case: a computer disk, a memory capture, network traffic and a mobile phone. The goal was to recover the facts, build a timeline, and document everything so another examiner could reproduce it, without ever overstating what the evidence actually proved.</p>
+  </div>
+  <div class="facts">
+    <div><b>4</b><span>evidence sources</span></div>
+    <div><b>10+</b><span>forensic tools</span></div>
+    <div><b>100%</b><span>my own work</span></div>
+  </div>
+</div></header>
+
+<main class="band doc"><div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <a href="#approach">The approach</a>
+    <a href="#integrity">Evidence integrity</a>
+    <a href="#sources">The four sources</a>
+    <a href="#timeline">Building the timeline</a>
+    <a href="#discipline">Forensic discipline</a>
+    <a href="#learned">What I learned</a>
+  </nav>
+  <div>
+    <section id="approach">
+      <h2>The approach</h2>
+      <p>I was given four evidence files relating to a single case and asked to examine each one, then correlate them to find links and inconsistencies. The work was done on a <b>SIFT</b> forensic workstation, and every command was recorded so the findings can be reproduced by another examiner, which is a core requirement of real forensic work.</p>
+      <p>The skill here isn't just running tools. It's examining evidence without changing it, documenting a clean chain of custody, and being careful to separate what the evidence <em>shows</em> from what it <em>proves</em>.</p>
+    </section>
+
+    <section id="integrity">
+      <h2>Evidence integrity first</h2>
+      <p>Before examining anything, I calculated <b>MD5 and SHA-256 hashes</b> for every evidence file. A hash is a unique digital fingerprint: if even one byte of a file changes, the hash changes completely. Recording these at the start means I can prove the evidence wasn't altered during the investigation. I also mounted every disk image as <b>read-only</b>, so examining it could never modify it.</p>
+      <div class="finding">
+        <h3>Why this matters</h3>
+        <p>In a real case, evidence that can't be shown to be unaltered is worthless in court. Hashing and read-only handling are the difference between an investigation that stands up and one that doesn't.</p>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>The four sources, and what each tool does</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Evidence</th><th>Tools I used</th><th>What I recovered</th></tr></thead>
+        <tbody>
+          <tr><td><b>Computer disk image</b></td><td>Sleuth Kit, RegRipper</td><td>The OS and user accounts, installed and recently-used programs, documents and emails, browser history, USB device history, and <b>deleted files recovered from the Recycle Bin</b></td></tr>
+          <tr><td><b>Memory (RAM) capture</b></td><td>Volatility</td><td>Running programs, typed commands, recovered browser data and chat messages, and a <b>password pulled straight out of memory</b> that unlocked an encrypted archive</td></tr>
+          <tr><td><b>Network capture</b></td><td>Wireshark, NetworkMiner</td><td>FTP logins and an uploaded file, and <b>decrypting HTTPS traffic</b> using TLS keys found in the capture to recover downloaded documents</td></tr>
+          <tr><td><b>Android phone image</b></td><td>SQLite, ExifTool</td><td>Contacts, call logs and text messages from the phone's databases, plus photos whose <b>hidden GPS metadata</b> pinned them to an exact location</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px">A few techniques I was proud of: recovering <b>deleted files</b> and reading their original metadata; spotting files that had been <b>disguised</b> (an image that was actually a zip archive); extracting a password from a <b>memory dump</b> to open a protected file; and <b>decrypting TLS traffic</b> to see what was really downloaded.</p>
+    </section>
+
+    <section id="timeline">
+      <h2>Correlating it into a timeline</h2>
+      <p>The real value came from <b>cross-referencing</b> the four sources. An email on the computer matched a message in phone memory; a file downloaded over the network appeared again on a USB image; GPS data on the phone placed a device at a specific place and time. Individually each artefact was a fragment; together they built a coherent timeline of what happened and when.</p>
+    </section>
+
+    <section id="discipline">
+      <h2>The part I'm most proud of: discipline</h2>
+      <div class="defend">
+        <h3>Saying only what the evidence supports</h3>
+        <p>Throughout the report I was careful to distinguish findings from assumptions. Phone data could show a device was used, but <b>not who was holding it</b>. GPS showed where a photo was taken, but <b>not who took it</b>. Timestamps even revealed inconsistencies (an account "logged in" after the relevant date) that I flagged rather than ignored. A good forensic examiner states what the evidence proves and stops there, and that restraint is exactly what makes findings trustworthy.</p>
+      </div>
+    </section>
+
+    <section id="learned">
+      <h2>What I learned</h2>
+      <ul>
+        <li><b>Evidence handling is everything.</b> Hashing and read-only mounting aren't box-ticking, they're what makes findings defensible.</li>
+        <li><b>Different sources tell different parts of the story.</b> Disk, memory, network and mobile each held unique pieces that only made sense together.</li>
+        <li><b>Precision of language matters.</b> Writing "the evidence shows X" instead of "X happened" is a professional habit I'll carry into any analyst or investigation role.</li>
+      </ul>
+      <p class="caption" style="margin-top:18px">Conducted as a solo investigation in a university forensic lab. The full report and case details remain private; this is a summary of my own work and the techniques I used.</p>
+    </section>
+  </div>
+</div></main>
+
+<footer><div class="wrap">Solo university forensics project. The full report stays private; this summarises my own work. <a href="index.html">Back to portfolio</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SOC Splunk Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="me" href="index.html">Fiona</a>
+  <a href="index.html#writeups">Home Lab</a>
+  <a href="index.html#projects">University Projects</a>
+  <a href="index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap top">
+  <div>
+    <span class="tag">University Project · Cyber Defense &amp; Incident Response</span>
+    <h1 style="margin-top:12px">SOC investigation with Splunk</h1>
+    <p class="lede">Acting as a security analyst for a fictional company, I used the Splunk SIEM to investigate ten separate incidents hidden in the logs, from data theft to crypto-mining, then designed a monitoring dashboard and wrote an incident-response plan. This is the closest project to the day-to-day work of a SOC analyst.</p>
+  </div>
+  <div class="facts">
+    <div><b>10</b><span>incidents investigated</span></div>
+    <div><b>5</b><span>dashboard panels built</span></div>
+    <div><b>100%</b><span>my own work</span></div>
+  </div>
+</div></header>
+
+<main class="band doc"><div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <a href="#what">What a SIEM does</a>
+    <a href="#incidents">The investigations</a>
+    <a href="#method">How I worked</a>
+    <a href="#dashboard">Dashboard &amp; response plan</a>
+    <a href="#learned">What I learned</a>
+  </nav>
+  <div>
+    <section id="what">
+      <h2>What a SIEM does, and why this matters</h2>
+      <p>A SIEM (Security Information and Event Management) tool like <b>Splunk</b> collects logs from across an organisation, web servers, authentication, network, email, file sharing, into one place, so an analyst can search them and spot trouble. Investigating those logs is the core job in a Security Operations Centre (SOC), which is exactly the kind of role I'm aiming for.</p>
+      <p>I was given the logs of a fictional café company and had to find and explain what had gone wrong, using Splunk's search language (<b>SPL</b>) to query millions of events.</p>
+    </section>
+
+    <section id="incidents">
+      <h2>The ten investigations</h2>
+      <p>The logs hid a mix of security attacks and operational problems. I had to tell them apart, which is itself a key analyst skill (not every anomaly is an attack). A sample of what I uncovered:</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>What I found</th><th>How I spotted it</th></tr></thead>
+        <tbody>
+          <tr><td><b>Repeated unauthorised access attempts</b></td><td>One IP generating huge numbers of 401/403 "forbidden" responses against sensitive pages like <code>/admin</code> and <code>/.env</code>, classic automated probing</td></tr>
+          <tr><td><b>Crypto-mining on a till (POS)</b></td><td>A sudden spike of thousands of outbound connections, a suspicious process, and DNS requests to a mining pool</td></tr>
+          <tr><td><b>Data exfiltration</b></td><td>A customer export file shared to an unusual external destination, after its permissions were quietly changed</td></tr>
+          <tr><td><b>Email account spoofing</b></td><td>Internal emails that failed sender verification, impersonating a staff member at odd hours</td></tr>
+          <tr><td><b>Web application exploitation</b></td><td>Sensitive endpoints returning data to an attacker after repeated probing, pointing to weak access control</td></tr>
+          <tr><td><b>An insider data leak</b></td><td>A staff account exporting another customer's saved data straight after a suspicious password reset</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:14px">I also separated genuine incidents from <b>legitimate activity</b>, for example confirming that a traffic spike was normal customer interest, and that a scheduled maintenance window was harmless, rather than crying wolf.</p>
+    </section>
+
+    <section id="method">
+      <h2>How I worked</h2>
+      <p>For each incident I followed the same analyst loop: filter the logs to the relevant events, count and group them to find the outlier, then drill into that outlier to confirm what happened. The most important technique was <b>log correlation</b>, tracing one suspicious IP address across web, authentication and network logs to prove it was behind multiple events. I documented the exact SPL search for every finding so the work is reproducible.</p>
+    </section>
+
+    <section id="dashboard">
+      <h2>Dashboard and incident-response plan</h2>
+      <div class="defend">
+        <h3>Turning findings into defences</h3>
+        <p>I built a <b>5-panel Splunk dashboard</b> so an analyst could spot these problems quickly in future: unauthorised web access, failed authentication by type, server errors over time, external file-sharing destinations, and network-connection spikes.</p>
+        <p>I then wrote an <b>incident-response plan</b> mapped to the standard stages, preparation, detection, containment, eradication, recovery and lessons learned, with each stage tied back to specific findings. My recommendations drew on the <b>ASD Essential Eight</b> and included enabling MFA, patching the exploited services, applying least privilege, and configuring Splunk alerts so suspicious activity is caught earlier.</p>
+      </div>
+    </section>
+
+    <section id="learned">
+      <h2>What I learned</h2>
+      <ul>
+        <li><b>This is the analyst job.</b> Searching logs, spotting the outlier and proving it with evidence is exactly what a SOC does all day.</li>
+        <li><b>Correlation beats single alerts.</b> One log line rarely tells the story; linking an IP across several log sources does.</li>
+        <li><b>Not every anomaly is an attack.</b> Ruling out normal activity and maintenance is as important as finding the real threats.</li>
+        <li><b>Findings must lead to action.</b> The dashboard and response plan turn the investigation into something the business can actually use.</li>
+      </ul>
+      <p class="caption" style="margin-top:18px">Conducted solo using Splunk against a provided dataset in a university lab. The full report stays private; this summarises my own work.</p>
+    </section>
+  </div>
+</div></main>
+
+<footer><div class="wrap">Solo university project using Splunk. The full report stays private; this summarises my own work. <a href="index.html">Back to portfolio</a></div></footer>
+</body>
+</html>
