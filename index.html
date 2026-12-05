@@ -15,8 +15,8 @@
 
 <nav class="nav"><div class="wrap">
   <a class="me" href="index.html">Fiona</a>
-  <a href="#lab">Lab</a>
-  <a href="#writeups">Write-ups</a>
+  <a href="#writeups">Home Lab</a>
+  <a href="#projects">University Projects</a>
   <a href="#progress">Progress</a>
   <a href="#contact">Contact</a>
 </div></nav>
@@ -42,8 +42,8 @@
 </div></header>
 
 <section class="band white" id="writeups"><div class="wrap">
-  <h2>Write-ups</h2>
-  <p style="color:var(--muted)">Each write-up covers what I did, what I found, and what a security team should do about it.</p>
+  <h2>Home Lab</h2>
+  <p style="color:var(--muted)">Self-directed work from the lab I built, following <em>The Ultimate Kali Linux Book</em>. Each write-up covers what I did, what I found, and what a security team should do about it.</p>
   <div class="cards">
     <article class="card">
       <div class="art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -123,7 +123,83 @@
   </div>
 </div></section>
 
-<section class="band" id="progress"><div class="wrap">
+<section class="band" id="projects"><div class="wrap">
+  <h2>University Projects</h2>
+  <p style="color:var(--muted)">Hands-on security work from my Bachelor of Cybersecurity. These summarise what I did and learned; the full assignments stay private, and all testing was in supervised lab environments.</p>
+  <div class="cards">
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#241629" stroke="#43304b" stroke-width="2"><rect x="40" y="95" width="46" height="34" rx="4"/><rect x="127" y="95" width="46" height="34" rx="4"/><rect x="214" y="95" width="46" height="34" rx="4"/></g>
+        <rect x="120" y="22" width="60" height="40" rx="6" fill="#ff8fa3"/><path d="M150 40 l10 4 v7 c0 6 -4 9 -10 11 c-6 -2 -10 -5 -10 -11 v-7 z" fill="#1a0f1f"/>
+        <g stroke="#8f7aa8" stroke-width="2" fill="none"><path d="M150 62 V80 M63 95 V80 H237 V95 M150 80 V95"/></g>
+      </svg></div>
+      <div class="body">
+        <span class="tag">Ethical Hacking</span>
+        <h3>Active Directory penetration test</h3>
+        <p>Compromised a Windows domain from one cracked user up to full Administrator, using AS-REP roasting, BloodHound and a DCSync attack.</p>
+        <ul class="tools"><li>Nmap</li><li>BloodHound</li><li>Impacket</li><li>John/Hashcat</li><li>Evil-WinRM</li></ul>
+        <a class="go" href="ad-pentest.html">Read the case study →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="120" cy="70" r="46" fill="none" stroke="#ff8fa3" stroke-width="6"/><path d="M154 104 L210 150" stroke="#ff8fa3" stroke-width="10" stroke-linecap="round"/>
+        <g stroke="#8f7aa8" stroke-width="2" fill="none"><path d="M100 60 h40 M100 72 h40 M100 84 h26"/></g>
+        <circle cx="120" cy="70" r="46" fill="#ff8fa3" opacity=".08"/>
+      </svg></div>
+      <div class="body">
+        <span class="tag">Digital Forensics</span>
+        <h3>Multi-source forensic investigation</h3>
+        <p>Examined a disk image, a memory capture, network traffic and a mobile device to reconstruct a timeline, with full hashing and chain of custody.</p>
+        <ul class="tools"><li>Autopsy/Sleuth Kit</li><li>Volatility</li><li>Wireshark</li><li>RegRipper</li><li>ExifTool</li></ul>
+        <span class="go" style="color:var(--muted)">Write-up coming soon</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#8f7aa8"><rect x="40" y="86" width="26" height="40"/><rect x="80" y="64" width="26" height="62"/><rect x="120" y="40" width="26" height="86" fill="#ff8fa3"/></g>
+        <g fill="#8f7aa8"><rect x="160" y="74" width="26" height="52"/><rect x="200" y="54" width="26" height="72"/><rect x="240" y="92" width="26" height="34"/></g>
+        <path d="M40 60 L93 44 L133 30 L173 52 L213 34 L253 70" fill="none" stroke="#ff8fa3" stroke-width="2.5"/>
+      </svg></div>
+      <div class="body">
+        <span class="tag">Cyber Defense &amp; IR</span>
+        <h3>SOC investigation with Splunk</h3>
+        <p>Investigated ten incidents in a SIEM, from data exfiltration to crypto-mining, built a monitoring dashboard and wrote an incident-response plan.</p>
+        <ul class="tools"><li>Splunk</li><li>SPL</li><li>SIEM</li><li>ASD Essential Eight</li></ul>
+        <span class="go" style="color:var(--muted)">Write-up coming soon</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="120" y="30" width="60" height="44" rx="4" fill="#241629" stroke="#ff8fa3" stroke-width="2"/><rect x="132" y="40" width="36" height="6" fill="#ff8fa3"/><rect x="132" y="52" width="24" height="6" fill="#8f7aa8"/>
+        <g stroke="#8f7aa8" stroke-width="2" fill="none"><path d="M150 74 V92 M60 92 H240 M60 92 V108 M150 92 V108 M240 92 V108"/></g>
+        <g fill="#241629" stroke="#43304b" stroke-width="2"><circle cx="60" cy="120" r="12"/><rect x="138" y="108" width="24" height="24" rx="3"/><path d="M228 108 l12 20 h-24 z"/></g>
+      </svg></div>
+      <div class="body">
+        <span class="tag">OT / ICS Security</span>
+        <h3>Industrial network security design</h3>
+        <p>Designed and assessed the security of a water-treatment control network, finding weaknesses in Modbus, segmentation and IT/OT separation.</p>
+        <ul class="tools"><li>ICS/SCADA</li><li>PLC/HMI</li><li>Modbus</li><li>NIST SP 800-82</li></ul>
+        <span class="go" style="color:var(--muted)">Write-up coming soon</span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M150 24 l16 34 38 4 -28 26 8 38 -34 -20 -34 20 8 -38 -28 -26 38 -4 z" fill="#ff8fa3"/>
+        <g fill="none" stroke="#8f7aa8" stroke-width="2"><circle cx="60" cy="110" r="10"/><circle cx="240" cy="110" r="10"/><path d="M70 110 H120 M180 110 H230"/></g>
+      </svg></div>
+      <div class="body">
+        <span class="tag">Ethical Hacking · Team</span>
+        <h3>Capture the Flag network pentest</h3>
+        <p>As part of a three-person team, exploited and pivoted through five hosts to capture fifteen flags, then wrote recommendations to harden the network.</p>
+        <ul class="tools"><li>EternalBlue</li><li>SQLi</li><li>Pivoting</li><li>Privilege escalation</li></ul>
+        <span class="go" style="color:var(--muted)">Write-up coming soon</span>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band white" id="progress"><div class="wrap">
   <h2>Progress log</h2>
   <p style="color:var(--muted)">Where I'm up to, and where I'm heading. Updated as I go.</p>
   <ol class="timeline">
